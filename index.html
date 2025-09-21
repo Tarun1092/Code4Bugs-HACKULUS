@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTech Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .text-neon-blue {
+            color: #3B82F6;
+            text-shadow: 0 0 5px #3B82F6, 0 0 10px #3B82F6, 0 0 15px #3B82F6;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 flex flex-col min-h-screen">
+
+    <!-- Header Section -->
+    <header class="p-4 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center bg-gray-800 shadow-md">
+        <div class="flex flex-col mb-2 sm:mb-0">
+            <span class="text-sm sm:text-base font-medium">Tagline:</span>
+            <span class="text-xs sm:text-sm text-gray-400">Learning,Growing and Glowing with Finance </span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <h1 class="text-2xl font-bold tracking-wider text-neon-blue">Code4Bugs</h1>
+            <!-- Language Selector -->
+            <select id="language-select" class="p-2 border border-gray-700 rounded-md shadow-sm bg-gray-800 text-white flex-shrink-0">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        <!-- Home Section -->
+        <div id="home-page" class="bg-gray-800 rounded-xl shadow-2xl p-6 sm:p-10 w-full max-w-lg transition-all duration-500 ease-in-out">
+            <img src="node_modules/fin1.webp">
+            <h1 class="text-3xl font-bold text-center mb-4 text-white">Welcome to FinTech Explorer</h1>
+            <div class="flex justify-center mb-6">
+                <img src="https://placehold.co/400x200/4F46E5/ffffff?text=Financial+Literacy" alt="Financial literacy illustration" class="rounded-lg shadow-md animate-pulse">
+            </div>
+            <p class="text-center text-gray-400 mb-6">Learn about essential financial concepts through our quiz.</p>
+            <form id="user-info-form" class="space-y-4">
+                <label for="user-name" class="block text-gray-300 font-semibold">Enter your name:</label>
+                <input type="text" id="user-name" name="user-name" placeholder="Your Name" required class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                    Continue
+                </button>
+            </form>
+        </div>
+
+        <!-- Quiz Start Prompt Page -->
+        <div id="quiz-start-prompt-page" class="bg-gray-800 rounded-xl shadow-2xl p-6 sm:p-10 w-full max-w-lg transition-all duration-500 ease-in-out hidden">
+            <h2 class="text-3xl font-bold text-center mb-4 text-white">Hello, <span id="prompt-user-name"></span>!</h2>
+            <p class="text-center text-gray-400 mb-6">Are you ready to test your financial knowledge?</p>
+            <div class="flex flex-col space-y-4">
+                <button id="start-quiz-btn" class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                    Start Quiz
+                </button>
+                <button id="back-to-home-btn" class="w-full bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-700 transition duration-300 transform hover:scale-105">
+                    Go back to Home
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-page" class="bg-gray-800 rounded-xl shadow-2xl p-6 sm:p-10 w-full max-w-lg transition-all duration-500 ease-in-out hidden">
+            <h1 class="text-3xl font-bold text-center mb-4 text-white" id="quiz-title">FinTech Quiz</h1>
+            <div id="quiz-area" class="space-y-4"></div>
+        </div>
+        
+        <!-- Results Section -->
+        <div id="result-page" class="bg-gray-800 rounded-xl shadow-2xl p-6 sm:p-10 w-full max-w-lg transition-all duration-500 ease-in-out hidden">
+            <div id="result-area" class="space-y-4"></div>
+        </div>
+
+        <!-- Basic Information Section -->
+        <div id="basic-info-page" class="bg-gray-800 rounded-xl shadow-2xl p-6 sm:p-10 w-full max-w-lg transition-all duration-500 ease-in-out hidden">
+            <h2 class="text-3xl font-bold text-center mb-4 text-white">Your Financial Toolkit</h2>
+            <div class="space-y-6">
+                <!-- Saving Info -->
+                <div class="bg-gray-700 p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold text-blue-400 mb-2">Saving Essentials</h3>
+                    <img src="https://placehold.co/400x150/0F766E/ffffff?text=Savings+Growth" alt="Savings illustration" class="rounded-lg shadow-sm mb-4">
+                    <p class="text-gray-300">Saving is the foundation of financial health. It's about setting aside a portion of your income for future use. A good rule of thumb is to save at least 15% of every paycheck. This money can be used for emergencies, future goals, or investing.</p>
+                </div>
+                <!-- Borrowing Info -->
+                <div class="bg-gray-700 p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold text-blue-400 mb-2">Smart Borrowing</h3>
+                    <img src="https://placehold.co/400x150/6B7280/ffffff?text=Loan+Diagram" alt="Borrowing illustration" class="rounded-lg shadow-sm mb-4">
+                    <p class="text-gray-300">Borrowing, such as taking out a loan, can be a useful tool when used wisely. It's crucial to understand interest rates and repayment terms. Always borrow for essential needs or investments that can generate more income, not for unnecessary expenses.</p>
+                </div>
+                <!-- Investing Info -->
+                <div class="bg-gray-700 p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold text-blue-400 mb-2">Beginner's Investing</h3>
+                    <img src="https://placehold.co/400x150/2563EB/ffffff?text=Stock+Market+Chart" alt="Investing illustration" class="rounded-lg shadow-sm mb-4">
+                    <p class="text-gray-300">Investing is putting your money into assets like stocks or bonds with the expectation that it will grow over time. The key is to start early, be consistent, and diversify your portfolio. Even small, regular investments can lead to significant wealth accumulation over the long term.</p>
+                </div>
+            </div>
+            <!-- Dynamic Links Section -->
+            <div id="financial-links-container" class="mt-8 space-y-4"></div>
+            <!-- Back to Results Button -->
+            <button id="back-to-results-btn" class="w-full mt-6 bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                Back to Results
+            </button>
+        </div>
+    </main>
+    
+    <!-- Footer Section -->
+    <footer class="p-4 text-center text-gray-400 text-sm">
+        <p class="mb-2">Owners:</p>
+        <p class="font-bold">Rajveer singh | Dhruv agarwal | Tarun vignesh | Manish H</p>
+    </footer>
+
+    <script>
+        const languageData = {
+            en: {
+                title: "FinTech Quiz",
+                quizQuestions: [
+                    { question: "You want to buy a new laptop, but you don't have enough cash. What is the most financially responsible way to acquire it?", options: ["Put it on a credit card and pay the minimum balance", "Take out a high-interest personal loan", "Save money each month until you can afford it", "Ask a friend to buy it for you"], correct: 2 },
+                    { question: "Your friend wants to borrow money. What is the most important factor to consider before lending?", options: ["Your friend's popularity", "Whether you have a written agreement on repayment", "The amount of interest you will earn", "The brand of your friend's car"], correct: 1 },
+                    { question: "You have an emergency fund saved up. A sudden expense comes up. What should you do?", options: ["Use the money from your emergency fund", "Take out a quick loan to cover the cost", "Sell one of your assets to cover the cost", "Do nothing and ignore the expense"], correct: 0 },
+                    { question: "You want to grow your money over the long term. Which of the following is an effective way to do this?", options: ["Keeping all your cash in a shoebox under your bed", "Spending all your money as soon as you get it", "Investing in a diverse portfolio of stocks and bonds", "Putting all your money in one single stock"], correct: 2 },
+                    { question: "What is the primary benefit of compounding interest on savings?", options: ["It decreases your savings over time", "It only benefits the bank", "It allows your money to grow exponentially faster over time", "It is only available for large sums of money"], correct: 2 }
+                ],
+                results: {
+                    basic: {
+                        level: "Basic Level",
+                        message: "Your financial knowledge is at the Basic level. You have a solid foundation, but there's room to grow! Click below to learn more.",
+                        content: "FinTech is all about using technology to improve financial services. It includes everything from mobile banking to digital payments. This knowledge is crucial in today's digital world.",
+                        links: [],
+                        img: "https://placehold.co/200x150/065F46/ffffff?text=Growth+Chart"
+                    },
+                    medium: {
+                        level: "Medium Level",
+                        message: "Good job! You have a solid grasp of the basics. Let's move on to some deeper concepts.",
+                        content: "Now you're ready to learn about more complex topics. This includes things like the technology behind digital payments, blockchain, and how financial services are being disrupted by new players.",
+                        links: [
+                            { text: "Blockchain and Cryptocurrency Explained", url: "https://www.coursera.org/courses?query=blockchain" },
+                            { text: "P2P Lending Explained", url: "https://www.investopedia.com/terms/p/peer-to-peer-lending.asp" }
+                        ],
+                        img: "https://placehold.co/200x150/0F766E/ffffff?text=Market+Trends"
+                    },
+                    pro: {
+                        level: "Pro Level",
+                        message: "Excellent! You are a FinTech pro. It's time to dive into the most advanced topics and real-life scenarios.",
+                        content: "The pro level focuses on cutting-edge topics and practical applications. We'll explore complex systems, advanced technologies like AI in finance, and real-world case studies of successful FinTech companies.",
+                        links: [
+                            { text: "FinTech Real-World Case Studies (Stripe, Revolut, etc.)", url: "https://digitaldefynd.com/IQ/fintech-case-studies/" },
+                            { text: "Advanced Certificate Programme in FinTech", url: "https://pgcourses.aima.in/programs/advanced-certificate-programme-in-fintech" }
+                        ],
+                        img: "https://placehold.co/200x150/047857/ffffff?text=Strategic+Planning"
+                    }
+                },
+                financialLinks: [
+                    { text: "Investopedia - Financial Education", url: "https://www.investopedia.com/financial-education-4427506" },
+                    { text: "Khan Academy - Personal Finance", url: "https://www.khanacademy.org/college-careers-more/personal-finance" },
+                    { text: "MyMoney.gov - Financial Literacy", url: "https://www.mymoney.gov/" },
+                ]
+            },
+            hi: {
+                title: "फिनटेक क्विज़",
+                quizQuestions: [
+                    { question: "आप एक नया लैपटॉप खरीदना चाहते हैं, लेकिन आपके पास पर्याप्त नकदी नहीं है। इसे प्राप्त करने का सबसे अधिक आर्थिक रूप से जिम्मेदार तरीका क्या है?", options: ["इसे क्रेडिट कार्ड पर रखें और न्यूनतम शेष राशि का भुगतान करें", "उच्च-ब्याज वाला व्यक्तिगत ऋण लें", "जब तक आप इसे खरीद नहीं सकते तब तक हर महीने पैसे बचाएं", "किसी दोस्त से इसे आपके लिए खरीदने के लिए कहें"], correct: 2 },
+                    { question: "आपका दोस्त पैसे उधार लेना चाहता है। उधार देने से पहले विचार करने वाला सबसे महत्वपूर्ण कारक क्या है?", options: ["आपके दोस्त की लोकप्रियता", "क्या आपके पास पुनर्भुगतान पर एक लिखित समझौता है", "आप कितना ब्याज कमाएंगे", "आपके दोस्त की कार का ब्रांड"], correct: 1 },
+                    { question: "आपके पास एक आपातकालीन निधि है। एक अचानक खर्च आता है। आपको क्या करना चाहिए?", options: ["अपनी आपातकालीन निधि से पैसे का उपयोग करें", "लागत को कवर करने के लिए त्वरित ऋण लें", "लागत को कवर करने के लिए अपनी एक संपत्ति बेच दें", "कुछ भी न करें और खर्च को अनदेखा करें"], correct: 0 },
+                    { question: "आप अपने पैसे को लंबी अवधि में बढ़ाना चाहते हैं। ऐसा करने का एक प्रभावी तरीका निम्नलिखित में से क्या है?", options: ["अपने सभी नकदी को अपने बिस्तर के नीचे एक जूते के डिब्बे में रखना", "जैसे ही आपको पैसा मिलता है, उसे खर्च कर देना", "स्टॉक और बॉन्ड के विविध पोर्टफोलियो में निवेश करना", "अपने सभी पैसे को एक ही स्टॉक में रखना"], correct: 2 },
+                    { question: "बचत पर चक्रवृद्धि ब्याज का प्राथमिक लाभ क्या है?", options: ["यह समय के साथ आपकी बचत को कम करता है", "यह केवल बैंक को लाभ पहुंचाता है", "यह आपके पैसे को समय के साथ तेजी से बढ़ने देता है", "यह केवल बड़ी रकम के लिए उपलब्ध है"], correct: 2 }
+                ],
+                results: {
+                    basic: {
+                        level: "बुनियादी स्तर",
+                        message: "आपका वित्तीय ज्ञान बुनियादी स्तर पर है। आपके पास एक ठोस नींव है, लेकिन बढ़ने के लिए जगह है! अधिक जानने के लिए नीचे क्लिक करें।",
+                        content: "",
+                        links: [],
+                        img: "https://placehold.co/200x150/065F46/ffffff?text=Growth+Chart"
+                    },
+                    medium: {
+                        level: "मध्यम स्तर",
+                        message: "अच्छा काम! आपको बुनियादी बातों की अच्छी समझ है। अब कुछ गहरे कॉन्सेप्ट्स पर चलते हैं।",
+                        content: "अब आप अधिक जटिल विषयों के बारे में जानने के लिए तैयार हैं। इसमें डिजिटल भुगतान के पीछे की तकनीक, ब्लॉकचेन और नए खिलाड़ियों द्वारा वित्तीय सेवाओं को कैसे बाधित किया जा रहा है, जैसी चीजें शामिल हैं।",
+                        links: [
+                            { text: "ब्लॉकचेन और क्रिप्टोकरेंसी की व्याख्या", url: "https://www.coursera.org/courses?query=blockchain" },
+                            { text: "P2P लेंडिंग को समझाया गया", url: "https://www.investopedia.com/terms/p/peer-to-peer-lending.asp" }
+                        ],
+                        img: "https://placehold.co/200x150/0F766E/ffffff?text=Market+Trends"
+                    },
+                    pro: {
+                        level: "प्रो स्तर",
+                        message: "अति उत्कृष्ट! आप एक फिनटेक प्रो हैं। यह सबसे उन्नत विषयों और वास्तविक जीवन के परिदृश्यों में गोता लगाने का समय है।",
+                        content: "प्रो स्तर अत्याधुनिक विषयों और व्यावहारिक अनुप्रयोगों पर केंद्रित है। हम जटिल प्रणालियों, वित्त में एआई जैसी उन्नत तकनीकों और सफल फिनटेक कंपनियों के वास्तविक-दुनिया के केस स्टडीज का पता लगाएंगे।",
+                        links: [
+                            { text: "फिनटेक रियल-वर्ल्ड केस स्टडीज (स्ट्राइप, रेवोल्यूट, आदि)", url: "https://digitaldefynd.com/IQ/fintech-case-studies/" },
+                            { text: "फिनटेक में उन्नत सर्टिफिकेट कार्यक्रम", url: "https://pgcourses.aima.in/programs/advanced-certificate-programme-in-fintech" }
+                        ],
+                        img: "https://placehold.co/200x150/047857/ffffff?text=Strategic+Planning"
+                    }
+                },
+                financialLinks: [
+                    { text: "इन्वेस्टोपेडिया - वित्तीय शिक्षा", url: "https://www.investopedia.com/financial-education-4427506" },
+                    { text: "खान अकादमी - व्यक्तिगत वित्त", url: "https://www.khanacademy.org/college-careers-more/personal-finance" },
+                    { text: "MyMoney.gov - वित्तीय साक्षरता", url: "https://www.mymoney.gov/" },
+                ]
+            },
+            es: {
+                title: "Cuestionario FinTech",
+                quizQuestions: [
+                    { question: "Desea comprar una computadora portátil nueva, pero no tiene suficiente dinero en efectivo. ¿Cuál es la forma más responsable financieramente de adquirirla?", options: ["Ponerla en una tarjeta de crédito y pagar el saldo mínimo", "Sacar un préstamo personal con alto interés", "Ahorrar dinero cada mes hasta que pueda pagarla", "Pedirle a un amigo que la compre por usted"], correct: 2 },
+                    { question: "Su amigo quiere pedir dinero prestado. ¿Cuál es el factor más importante a considerar antes de prestar?", options: ["La popularidad de su amigo", "Si tiene un acuerdo por escrito sobre el reembolso", "La cantidad de interés que ganará", "La marca del coche de su amigo"], correct: 1 },
+                    { question: "Tiene un fondo de emergencia ahorrado. Surge un gasto repentino. ¿Qué debe hacer?", options: ["Usar el dinero de su fondo de emergencia", "Sacar un préstamo rápido para cubrir el costo", "Vender uno de sus activos para cubrir el costo", "No hacer nada e ignorar el gasto"], correct: 0 },
+                    { question: "Quiere que su dinero crezca a largo plazo. ¿Cuál de las siguientes es una forma efectiva de hacerlo?", options: ["Mantener todo su dinero en una caja de zapatos debajo de su cama", "Gastar todo su dinero tan pronto como lo reciba", "Invertir en una cartera diversa de acciones y bonos", "Poner todo su dinero en una sola acción"], correct: 2 },
+                    { question: "¿Cuál es el beneficio principal del interés compuesto en los ahorros?", options: ["Disminuye sus ahorros con el tiempo", "Solo beneficia al banco", "Permite que su dinero crezca exponencialmente más rápido con el tiempo", "Solo está disponible para grandes sumas de dinero"], correct: 2 }
+                ],
+                results: {
+                    basic: {
+                        level: "Nivel Básico",
+                        message: "Su conocimiento financiero está en el nivel Básico. ¡Tiene una base sólida, pero hay espacio para crecer! Haga clic a continuación para obtener más información.",
+                        content: "",
+                        links: [],
+                        img: "https://placehold.co/200x150/065F46/ffffff?text=Growth+Chart"
+                    },
+                    medium: {
+                        level: "Nivel Intermedio",
+                        message: "¡Buen trabajo! Tienes un sólido conocimiento de lo básico. Pasemos a conceptos más profundos.",
+                        content: "Ahora estás listo para aprender sobre temas más complejos. Esto incluye la tecnología detrás de los pagos digitales, blockchain y cómo los servicios financieros están siendo disruptivos por nuevos actores.",
+                        links: [
+                            { text: "Blockchain y Criptomonedas Explicadas", url: "https://www.coursera.org/courses?query=blockchain" },
+                            { text: "Préstamos P2P Explicados", url: "https://www.investopedia.com/terms/p/peer-to-peer-lending.asp" }
+                        ],
+                        img: "https://placehold.co/200x150/0F766E/ffffff?text=Market+Trends"
+                    },
+                    pro: {
+                        level: "Nivel Pro",
+                        message: "¡Excelente! Eres un profesional de FinTech. Es hora de sumergirse en los temas más avanzados y escenarios de la vida real.",
+                        content: "El nivel pro se centra en temas de vanguardia y aplicaciones prácticas. Exploraremos sistemas complejos, tecnologías avanzadas como la IA en finanzas y casos de estudio de la vida real de exitosas empresas FinTech.",
+                        links: [
+                            { text: "Casos de Estudio de FinTech (Stripe, Revolut, etc.)", url: "https://digitaldefynd.com/IQ/fintech-case-studies/" },
+                            { text: "Programa de Certificado Avanzado en FinTech", url: "https://pgcourses.aima.in/programs/advanced-certificate-programme-in-fintech" }
+                        ],
+                        img: "https://placehold.co/200x150/047857/ffffff?text=Strategic+Planning"
+                    }
+                },
+                financialLinks: [
+                    { text: "Investopedia - Educación Financiera", url: "https://www.investopedia.com/financial-education-4427506" },
+                    { text: "Khan Academy - Finanzas Personales", url: "https://www.khanacademy.org/college-careers-more/personal-finance" },
+                    { text: "MyMoney.gov - Alfabetización Financiera", url: "https://www.mymoney.gov/" },
+                ]
+            },
+            fr: {
+                title: "Quiz FinTech",
+                quizQuestions: [
+                    { question: "Vous voulez acheter un nouvel ordinateur portable, mais vous n'avez pas assez d'argent. Quelle est la manière la plus financièrement responsable de l'acquérir?", options: ["Le mettre sur une carte de crédit et payer le solde minimum", "Contracter un prêt personnel à taux d'intérêt élevé", "Économiser de l'argent chaque mois jusqu'à ce que vous puissiez vous le permettre", "Demander à un ami de l'acheter pour vous"], correct: 2 },
+                    { question: "Votre ami veut emprunter de l'argent. Quel est le facteur le plus important à considérer avant de prêter?", options: ["La popularité de votre ami", "Si vous avez un accord écrit sur le remboursement", "Le montant des intérêts que vous gagnerez", "La marque de la voiture de votre ami"], correct: 1 },
+                    { question: "Vous avez un fonds d'urgence économisé. Une dépense soudaine survient. Que devriez-vous faire?", options: ["Utiliser l'argent de votre fonds d'urgence", "Contracter un prêt rapide pour couvrir le coût", "Vendre un de vos actifs pour couvrir le coût", "Ne rien faire et ignorer la dépense"], correct: 0 },
+                    { question: "Vous voulez faire croître votre argent à long terme. Laquelle des options suivantes est un moyen efficace de le faire?", options: ["Garder tout votre argent dans une boîte à chaussures sous votre lit", "Dépenser tout votre argent dès que vous le recevez", "Investir dans un portefeuille diversifié d'actions et d'obligations", "Mettre tout votre argent dans une seule action"], correct: 2 },
+                    { question: "Quel est le principal avantage de l'intérêt composé sur l'épargne?", options: ["Il diminue votre épargne avec le temps", "Il ne profite qu'à la banque", "Il permet à votre argent de croître de manière exponentielle plus rapidement avec le temps", "Il n'est disponible que pour de grosses sommes d'argent"], correct: 2 }
+                ],
+                results: {
+                    basic: {
+                        level: "Niveau Basique",
+                        message: "Votre connaissance financière est au niveau Basique. Vous avez une base solide, mais il y a de la place pour grandir! Cliquez ci-dessous pour en savoir plus.",
+                        content: "",
+                        links: [],
+                        img: "https://placehold.co/200x150/065F46/ffffff?text=Growth+Chart"
+                    },
+                    medium: {
+                        level: "Niveau Moyen",
+                        message: "Bon travail! Vous avez une bonne maîtrise des bases. Passons à des concepts plus profonds.",
+                        content: "Vous êtes maintenant prêt à en apprendre davantage sur des sujets plus complexes. Cela inclut la technologie derrière les paiements numériques, la blockchain et la façon dont les services financiers sont perturbés par de nouveaux acteurs.",
+                        links: [
+                            { text: "Blockchain et Crypto-monnaie expliquées", url: "https://www.coursera.org/courses?query=blockchain" },
+                            { text: "Prêts P2P expliqués", url: "https://www.investopedia.com/terms/p/peer-to-peer-lending.asp" }
+                        ],
+                        img: "https://placehold.co/200x150/0F766E/ffffff?text=Market+Trends"
+                    },
+                    pro: {
+                        level: "Niveau Pro",
+                        message: "Excellent! Vous êtes un pro de la FinTech. Il est temps de plonger dans les sujets les plus avancés et les scénarios de la vie réelle.",
+                        content: "Le niveau pro se concentre sur les sujets de pointe et les applications pratiques. Nous explorerons des systèmes complexes, des technologies avancées comme l'IA en finance et des études de cas réelles d'entreprises FinTech réussies.",
+                        links: [
+                            { text: "Études de cas FinTech (Stripe, Revolut, etc.)", url: "https://digitaldefynd.com/IQ/fintech-case-studies/" },
+                            { text: "Programme de certificat avancé en FinTech", url: "https://pgcourses.aima.in/programs/advanced-certificate-programme-en-fintech" }
+                        ],
+                        img: "https://placehold.co/200x150/047857/ffffff?text=Strategic+Planning"
+                    }
+                },
+                financialLinks: [
+                    { text: "Investopedia - Éducation Financière", url: "https://www.investopedia.com/financial-education-4427506" },
+                    { text: "Khan Academy - Finances Personnelles", url: "https://www.khanacademy.org/college-careers-more/personal-finance" },
+                    { text: "MyMoney.gov - Littératie Financière", url: "https://www.mymoney.gov/" },
+                ]
+            },
+            de: {
+                title: "FinTech-Quiz",
+                quizQuestions: [
+                    { question: "Sie möchten ein neues Laptop kaufen, haben aber nicht genug Bargeld. Was ist der finanziell verantwortungsvollste Weg, es zu erwerben?", options: ["Es auf eine Kreditkarte setzen und den Mindestbetrag bezahlen", "Einen Privatkredit mit hohem Zinssatz aufnehmen", "Jeden Monat Geld sparen, bis Sie es sich leisten können", "Einen Freund bitten, es für Sie zu kaufen"], correct: 2 },
+                    { question: "Ihr Freund möchte sich Geld leihen. Was ist der wichtigste Faktor, den Sie vor dem Verleihen beachten sollten?", options: ["Die Popularität Ihres Freundes", "Ob Sie eine schriftliche Vereinbarung zur Rückzahlung haben", "Der Betrag an Zinsen, den Sie verdienen werden", "Die Marke des Autos Ihres Freundes"], correct: 1 },
+                    { question: "Sie haben einen Notfallfonds gespart. Es kommt eine plötzliche Ausgabe auf Sie zu. Was sollten Sie tun?", options: ["Das Geld aus Ihrem Notfallfonds verwenden", "Einen schnellen Kredit aufnehmen, um die Kosten zu decken", "Eines Ihrer Vermögenswerte verkaufen, um die Kosten zu decken", "Nichts tun und die Ausgabe ignorieren"], correct: 0 },
+                    { question: "Sie möchten Ihr Geld langfristig vermehren. Welche der folgenden Möglichkeiten ist ein effektiver Weg, dies zu tun?", options: ["Ihr gesamtes Bargeld in einem Schuhkarton unter Ihrem Bett aufbewahren", "Ihr gesamtes Geld ausgeben, sobald Sie es bekommen haben", "In ein diversifiziertes Portfolio von Aktien und Anleihen investieren", "Ihr gesamtes Geld in eine einzige Aktie stecken"], correct: 2 },
+                    { question: "Was ist der Hauptvorteil von Zinseszinsen auf Ersparnisse?", options: ["Es verringert Ihre Ersparnisse im Laufe der Zeit", "Es kommt nur der Bank zugute", "Es lässt Ihr Geld im Laufe der Zeit exponentiell schneller wachsen", "Es ist nur für große Geldsummen verfügbar"], correct: 2 }
+                ],
+                results: {
+                    basic: {
+                        level: "Grundstufe",
+                        message: "Ihr Finanzwissen ist auf der Grundstufe. Sie haben eine solide Basis, aber es gibt Raum zum Wachsen! Klicken Sie unten, um mehr zu erfahren.",
+                        content: "",
+                        links: [],
+                        img: "https://placehold.co/200x150/065F46/ffffff?text=Growth+Chart"
+                    },
+                    medium: {
+                        level: "Mittlere Stufe",
+                        message: "Gute Arbeit! Sie haben ein solides Verständnis für die Grundlagen. Gehen wir zu einigen tieferen Konzepten über.",
+                        content: "Jetzt sind Sie bereit, mehr über komplexere Themen zu lernen. Dazu gehören die Technologie hinter digitalen Zahlungen, Blockchain und wie Finanzdienstleistungen durch neue Akteure gestört werden.",
+                        links: [
+                            { text: "Blockchain und Kryptowährung erklärt", url: "https://www.coursera.org/courses?query=blockchain" },
+                            { text: "P2P-Kreditvergabe erklärt", url: "https://www.investopedia.com/terms/p/peer-to-peer-lending.asp" }
+                        ],
+                        img: "https://placehold.co/200x150/0F766E/ffffff?text=Market+Trends"
+                    },
+                    pro: {
+                        level: "Pro-Stufe",
+                        message: "Ausgezeichnet! Sie sind ein FinTech-Profi. Es ist Zeit, in die fortschrittlichsten Themen und realen Szenarien einzutauchen.",
+                        content: "Die Pro-Stufe konzentriert sich auf Spitzen-Themen und praktische Anwendungen. Wir werden komplexe Systeme, fortgeschrittene Technologien wie KI in der Finanzwelt und reale Fallstudien erfolgreicher FinTech-Unternehmen erkunden.",
+                        links: [
+                            { text: "FinTech-Fallstudien (Stripe, Revolut, etc.)", url: "https://digitaldefynd.com/IQ/fintech-case-studies/" },
+                            { text: "Fortgeschrittenes Zertifikatsprogramm in FinTech", url: "https://pgcourses.aima.in/programs/advanced-certificate-programme-in-fintech" }
+                        ],
+                        img: "https://placehold.co/200x150/047857/ffffff?text=Strategic+Planning"
+                    }
+                },
+                financialLinks: [
+                    { text: "Investopedia - Finanzbildung", url: "https://www.investopedia.com/financial-education-4427506" },
+                    { text: "Khan Academy - Persönliche Finanzen", url: "https://www.khanacademy.org/college-careers-more/personal-finance" },
+                    { text: "MyMoney.gov - Finanzkompetenz", url: "https://www.mymoney.gov/" },
+                ]
+            }
+        };
+
+        let currentLang = 'en';
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userName = '';
+
+        const homePage = document.getElementById('home-page');
+        const quizStartPromptPage = document.getElementById('quiz-start-prompt-page');
+        const quizPage = document.getElementById('quiz-page');
+        const resultPage = document.getElementById('result-page');
+        const basicInfoPage = document.getElementById('basic-info-page');
+        const userInfoForm = document.getElementById('user-info-form');
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const backToHomeBtn = document.getElementById('back-to-home-btn');
+        const backToResultsBtn = document.getElementById('back-to-results-btn');
+        const financialLinksContainer = document.getElementById('financial-links-container');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            updateLanguageUI();
+        });
+
+        document.getElementById('language-select').addEventListener('change', (event) => {
+            currentLang = event.target.value;
+            currentQuestionIndex = 0;
+            score = 0;
+            hideAllPages();
+            homePage.classList.remove('hidden');
+            updateLanguageUI();
+        });
+
+        userInfoForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            userName = document.getElementById('user-name').value;
+            localStorage.setItem('userName', userName);
+            document.getElementById('prompt-user-name').textContent = userName;
+            hideAllPages();
+            quizStartPromptPage.classList.remove('hidden');
+        });
+
+        startQuizBtn.addEventListener('click', () => {
+            hideAllPages();
+            quizPage.classList.remove('hidden');
+            startQuiz();
+        });
+
+        backToHomeBtn.addEventListener('click', () => {
+            hideAllPages();
+            homePage.classList.remove('hidden');
+            document.getElementById('user-name').value = '';
+        });
+
+        backToResultsBtn.addEventListener('click', () => {
+            hideAllPages();
+            resultPage.classList.remove('hidden');
+        });
+
+        function hideAllPages() {
+            homePage.classList.add('hidden');
+            quizStartPromptPage.classList.add('hidden');
+            quizPage.classList.add('hidden');
+            resultPage.classList.add('hidden');
+            basicInfoPage.classList.add('hidden');
+        }
+
+        function updateLanguageUI() {
+            const data = languageData[currentLang];
+            document.getElementById('quiz-title').textContent = data.title;
+        }
+
+        function startQuiz() {
+            document.getElementById('quiz-area').innerHTML = '';
+            currentQuestionIndex = 0;
+            score = 0;
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const data = languageData[currentLang];
+            const quizArea = document.getElementById('quiz-area');
+            if (currentQuestionIndex < data.quizQuestions.length) {
+                const qData = data.quizQuestions[currentQuestionIndex];
+                
+                quizArea.innerHTML = `
+                    <div class="space-y-4">
+                        <p class="text-xl font-semibold text-gray-200">Question ${currentQuestionIndex + 1}/${data.quizQuestions.length}: ${qData.question}</p>
+                        <div class="space-y-3">
+                            ${qData.options.map((option, index) => `
+                                <button onclick="checkAnswer(${index}, ${qData.correct})" class="w-full text-left bg-gray-700 text-gray-200 font-medium py-3 px-4 rounded-lg border border-gray-600 hover:bg-gray-600 transition duration-300 transform hover:scale-105">
+                                    ${option}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                showResult();
+            }
+        }
+
+        function checkAnswer(selectedIndex, correctIndex) {
+            if (selectedIndex === correctIndex) {
+                score += 20;
+            }
+            currentQuestionIndex++;
+            displayQuestion();
+        }
+
+        function showResult() {
+            hideAllPages();
+            resultPage.classList.remove('hidden');
+
+            const data = languageData[currentLang];
+            const resultArea = document.getElementById('result-area');
+            let level;
+            if (score === 100) {
+                level = data.results.pro;
+            } else if (score >= 60) {
+                level = data.results.medium;
+            } else {
+                level = data.results.basic;
+            }
+
+            let extraButtonHtml = '';
+            if (level.level === data.results.basic.level) {
+                extraButtonHtml = `<button id="learn-more-btn" class="w-full bg-yellow-500 text-white font-semibold py-3 px-6 rounded-lg hover:bg-yellow-600 transition duration-300 transform hover:scale-105">
+                                   Learn More
+                               </button>`;
+            }
+
+            const financeLinksHtml = data.financialLinks.map(link => `
+                <a href="${link.url}" target="_blank" class="block w-full text-center bg-gray-700 text-blue-400 font-medium py-3 px-4 rounded-lg border border-gray-600 hover:bg-gray-600 transition duration-300 transform hover:scale-105">
+                    ${link.text}
+                </a>
+            `).join('');
+
+            resultArea.innerHTML = `
+                <div class="space-y-4 text-center">
+                    <img src="${level.img}" alt="${level.level}" class="mx-auto my-4 rounded-lg shadow-md animate-fade-in">
+                    <h2 class="text-2xl font-bold text-blue-400">Congratulations, ${userName}!</h2>
+                    <p class="text-xl font-semibold text-gray-200">Your score: ${score}/100</p>
+                    <h3 class="text-2xl font-bold text-white">Your Financial Level: ${level.level}</h3>
+                    <p class="text-gray-400">${level.message}</p>
+                    ${extraButtonHtml}
+                    <button id="start-over-btn" class="w-full mt-6 bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                        Play Again
+                    </button>
+                </div>
+            `;
+            
+            const learnMoreBtn = document.getElementById('learn-more-btn');
+            if (learnMoreBtn) {
+                learnMoreBtn.addEventListener('click', () => {
+                    showBasicInfo();
+                });
+            }
+
+            const startOverBtn = document.getElementById('start-over-btn');
+            startOverBtn.addEventListener('click', () => {
+                hideAllPages();
+                homePage.classList.remove('hidden');
+                currentQuestionIndex = 0;
+                score = 0;
+                document.getElementById('user-name').value = '';
+            });
+        }
+        
+        function showBasicInfo() {
+            hideAllPages();
+            basicInfoPage.classList.remove('hidden');
+            const data = languageData[currentLang];
+            const financeLinksHtml = data.financialLinks.map(link => `
+                <a href="${link.url}" target="_blank" class="block w-full text-center bg-gray-700 text-blue-400 font-medium py-3 px-4 rounded-lg border border-gray-600 hover:bg-gray-600 transition duration-300 transform hover:scale-105">
+                    ${link.text}
+                </a>
+            `).join('');
+            financialLinksContainer.innerHTML = `
+                <h4 class="text-xl font-semibold text-gray-200">Financial Resources</h4>
+                ${financeLinksHtml}
+            `;
+        }
+    </script>
+    <script>
+
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="7qnV--6isTAD9cDqS5-DV";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+
+</script>
+</body>
+</html>
